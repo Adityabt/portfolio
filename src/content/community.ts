@@ -6,15 +6,23 @@ export type Role = {
 export type Organization = {
   id: string;
   name: string;
+  abbreviation?: string;
   context: string;
   period?: string;
   roles: Role[];
   summary?: string;
 };
 
+export type EventInvolvement = "participant" | "organizer";
+
 export type CommunityEvent = {
   name: string;
   dates: string;
+  involvement: EventInvolvement;
+  roles: string[];
+  organizer?: string;
+  placement?: string;
+  projectId?: string;
   scale?: string;
 };
 
@@ -42,9 +50,11 @@ export const organizations: Organization[] = [
   },
   {
     id: "iei",
-    name: "IEI",
-    context: "Professional body",
-    roles: [{ title: "Member" }],
+    name: "The Institution of Engineers (India)",
+    abbreviation: "IEI",
+    context: "SRMIST, Kattankulathur",
+    period: "From July 2024",
+    roles: [{ title: "Member", period: "From July 2024" }],
   },
   {
     id: "psbb-council",
@@ -59,20 +69,34 @@ export const events: CommunityEvent[] = [
   {
     name: "House of the Coders",
     dates: "24–25 October 2024",
+    involvement: "participant",
+    roles: ["Participant", "Developer"],
+    placement: "Top 10 team",
+    projectId: "farmer-aid",
   },
   {
     name: "Hack the Cosmos",
     dates: "21–22 April 2025",
+    involvement: "participant",
+    roles: ["Participant", "Developer"],
+    placement: "Top 10 team",
+    projectId: "rhythmix",
   },
   {
     name: "MINEVERSE",
     dates: "September 2025",
-    scale: "Around 120 teams",
+    involvement: "organizer",
+    roles: ["Technical Lead", "Emcee", "Organizing Team Member"],
+    organizer: "SQAC",
+    scale: "120 participants in teams of three",
   },
   {
-    name: "Hack & Hit",
+    name: "Hack & Hit – Second Edition",
     dates: "13–14 February 2026",
-    scale: "30+ teams",
+    involvement: "organizer",
+    roles: ["Technical Lead", "Organizing Team Member"],
+    organizer: "SQAC",
+    scale: "120 participants in teams of three",
   },
 ];
 
@@ -86,6 +110,7 @@ export const volunteering: Volunteering[] = [
 
 export const communityAssistantNotes: string[] = [
   "SQAC role promotion dates are not confirmed. Only the overall affiliation (April 2025 to June 2026) and the Media Domain Member period are dated.",
-  "Do not state Aditya's exact responsibilities at the listed events unless a project or experience entry says so.",
-  "MINEVERSE team count is approximate.",
+  "House of the Coders and Hack the Cosmos were competitive hackathons Aditya took part in as a developer. MINEVERSE and Hack & Hit were events he helped organize through SQAC. Never mix these up.",
+  "The Top 10 placements are team placements, not individual rankings.",
+  "MINEVERSE and Hack & Hit each had 120 participants in teams of three. The 120 is a count of participants, not teams.",
 ];
