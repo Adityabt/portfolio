@@ -1,8 +1,12 @@
+import { useSmoothScroll } from "./scroll/useSmoothScroll";
+
 export default function App() {
+  useSmoothScroll();
+
   return (
     <main
       style={{
-        minHeight: "100vh",
+        minHeight: "400vh",
         padding: "0 var(--gutter) 12vh",
         display: "flex",
         flexDirection: "column",
